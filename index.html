@@ -57,6 +57,13 @@ html[lang=fa] :is(h1,h2,h3,.steps b),html[lang=ar] :is(h1,h2,h3,.steps b){font-f
 html[lang=zh-Hans] :is(h1,h2,h3,.steps b){font-family:"Noto Serif SC","Songti SC",serif;font-weight:600;line-height:1.25}
 html[lang=zh-Hans] .pr{font-family:"Cormorant Garamond",serif}
 [dir=rtl] .pr small{margin-inline-start:4px}
+.contact{border-top:1px solid var(--line);padding:48px 0 56px}
+.contact h2{font-size:clamp(32px,4vw,46px);margin-bottom:24px}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cg a{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border:1px solid var(--line);background:var(--card);text-decoration:none;min-height:48px}
+.cg a:hover{border-color:var(--ink)}.cg a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.cg small{color:var(--mu);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.cg span{font-size:17px;font-weight:500;overflow-wrap:anywhere}
 </style></head><body>
 <div class="w">
 <header><div class="mark" dir="ltr"><i></i>ADAM STUDIO</div>
@@ -96,6 +103,7 @@ html[lang=zh-Hans] .pr{font-family:"Cormorant Garamond",serif}
 <div class="steps" id="st"></div>
 <a class="btn" href="https://www.instagram.com/adamcreativestudiou/" data-k="dm"></a></section>
 </div>
+<section class="contact w" id="contact"><h2 data-k="contactH"></h2><div class="cg" id="cg"></div></section>
 <footer><div class="w" data-k="footer"></div></footer>
 <script>
 {
@@ -189,6 +197,10 @@ A:["Ek dil versiyonu","Profesyonel seslendirme","Ek revizyon","Ek çekim saati",
 S:[["DM gönderin","Instagram’da “FILM” yazın."],["Ücretsiz görüşme","Hedefleriniz ve bütçeniz hakkında 20 dakika."],["Teklif","Konsept, tarihler ve sabit fiyat."],["Rezervasyon","İmza, kapora, çekim."]]}
 };
 
+const C={en:["Contact","Phone","Email","Instagram","Website","Studio"],fr:["Contact","Téléphone","Courriel","Instagram","Site web","Studio"],ar:["تواصل معنا","الهاتف","البريد الإلكتروني","إنستغرام","الموقع الإلكتروني","الاستوديو"],es:["Contacto","Teléfono","Correo","Instagram","Sitio web","Estudio"],it:["Contatti","Telefono","Email","Instagram","Sito web","Studio"],zh:["联系我们","电话","邮箱","Instagram","网站","工作室"],fa:["تماس با ما","تلفن","ایمیل","اینستاگرام","وب‌سایت","استودیو"],pt:["Contacto","Telefone","E-mail","Instagram","Site","Estúdio"],vi:["Liên hệ","Điện thoại","Email","Instagram","Trang web","Studio"],ru:["Контакты","Телефон","Эл. почта","Instagram","Сайт","Студия"],tr:["İletişim","Telefon","E-posta","Instagram","Web sitesi","Stüdyo"]};
+for(const k in C)T[k].contactH=C[k][0];
+const EMAIL=null; // set once the studio address is confirmed
+const ADDR="4 boul. Cartier O., Laval QC H7N 0J3";
 const ORDER=["en","fr","ar","es","it","zh","fa","pt","vi","ru","tr"];
 const PR=["$90","$390","$1,190","$1,490"],PRF=["90 $","390 $","1 190 $","1 490 $"];
 const AP=["$60",["$120","120 $"],"$60","$95","+30%","$150",null],APF=["60 $",0,"60 $","95 $","+30 %","150 $",null];
@@ -205,6 +217,8 @@ const L=(l)=>{
  document.getElementById('ad').innerHTML=t.A.map((a,i)=>{let v=AP[i];v=v===null?esc(t.quote):Array.isArray(v)?esc(t.fromP).replace('{p}',b(fr?v[1]:v[0])):b(fr?APF[i]:v);return `<tr><td>${esc(a)}</td><td>${v}</td></tr>`}).join('');
  document.getElementById('tm').innerHTML=t.terms.map(x=>`<li>${esc(x)}</li>`).join('');
  document.getElementById('st').innerHTML=t.S.map(s=>`<div><b>${esc(s[0])}</b>${esc(s[1])}</div>`).join('');
+ const c=C[l],x=(h,lab,val,ext)=>`<a href="${h}"${ext?' target="_blank" rel="noopener"':''}><small>${esc(lab)}</small><span>${b(esc(val))}</span></a>`;
+ document.getElementById('cg').innerHTML=x('tel:+14382766337',c[1],'+1 438-276-6337')+(EMAIL?x('mailto:'+EMAIL,c[2],EMAIL):'')+x('https://www.instagram.com/adamcreativestudiou/',c[3],'@adamcreativestudiou',1)+x('https://amirhassanestakhr-star.github.io/adam-studio/',c[4],'amirhassanestakhr-star.github.io/adam-studio')+x('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(ADDR),c[5],ADDR,1);
  sel.value=l;
  try{localStorage.setItem('adam-lang',l)}catch(e){}
 };
