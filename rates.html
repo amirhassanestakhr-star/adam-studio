@@ -57,6 +57,9 @@ html[lang=fa] :is(h1,h2,h3,.steps b),html[lang=ar] :is(h1,h2,h3,.steps b){font-f
 html[lang=zh-Hans] :is(h1,h2,h3,.steps b){font-family:"Noto Serif SC","Songti SC",serif;font-weight:600;line-height:1.25}
 html[lang=zh-Hans] .pr{font-family:"Cormorant Garamond",serif}
 [dir=rtl] .pr small{margin-inline-start:4px}
+.tailor{border-inline-start:2px solid var(--red);padding:4px 0 4px 16px;padding-inline:16px 0;margin:-12px 0 28px;font-size:17px}
+.pr small{font-family:Inter,system-ui,sans-serif;font-size:14px;color:var(--mu);font-weight:400;margin-inline-end:6px}
+.cq{font-size:34px;line-height:1.1}
 .contact{border-top:1px solid var(--line);padding-block:48px 56px}
 .contact h2{font-size:clamp(32px,4vw,46px);margin-bottom:24px}
 .cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
@@ -93,6 +96,7 @@ html[lang=zh-Hans] .pr{font-family:"Cormorant Garamond",serif}
 
 <section><h2 data-k="pkH"></h2>
 <p class="lead" data-k="lead"></p>
+<p class="tailor" id="tl"></p>
 <div class="grid" id="pk"></div></section>
 
 <section class="two">
@@ -200,6 +204,7 @@ S:[["DM gönderin","Instagram’da “FILM” yazın."],["Ücretsiz görüşme",
 const C={en:["Contact","Phone","Email","Instagram","Website","Studio"],fr:["Contact","Téléphone","Courriel","Instagram","Site web","Studio"],ar:["تواصل معنا","الهاتف","البريد الإلكتروني","إنستغرام","الموقع الإلكتروني","الاستوديو"],es:["Contacto","Teléfono","Correo","Instagram","Sitio web","Estudio"],it:["Contatti","Telefono","Email","Instagram","Sito web","Studio"],zh:["联系我们","电话","邮箱","Instagram","网站","工作室"],fa:["تماس با ما","تلفن","ایمیل","اینستاگرام","وب‌سایت","استودیو"],pt:["Contacto","Telefone","E-mail","Instagram","Site","Estúdio"],vi:["Liên hệ","Điện thoại","Email","Instagram","Trang web","Studio"],ru:["Контакты","Телефон","Эл. почта","Instagram","Сайт","Студия"],tr:["İletişim","Telefon","E-posta","Instagram","Web sitesi","Stüdyo"]};
 for(const k in C)T[k].contactH=C[k][0];
 const EMAIL=null; // set once the studio address is confirmed
+const K={en:["Custom quote","Every package is tailored to your brand’s needs, size and capacity. Tell us about your place and we’ll review it and send a quote that fits."],fr:["Sur mesure","Chaque forfait est adapté aux besoins, à la taille et à la capacité de votre marque. Parlez-nous de votre lieu : nous l’étudions et vous envoyons une soumission sur mesure."],ar:["سعر حسب الطلب","كل باقة مصمَّمة وفق احتياجات علامتك التجارية وحجمها وطاقتها. أخبرنا عن مكانك وسندرسه ونرسل لك عرض سعر يناسبه."],es:["Precio a medida","Cada paquete se adapta a las necesidades, el tamaño y la capacidad de tu marca. Cuéntanos sobre tu local; lo revisamos y te enviamos una cotización a medida."],it:["Preventivo su misura","Ogni pacchetto è su misura per le esigenze, le dimensioni e la capacità del vostro brand. Raccontateci il vostro locale: lo valutiamo e vi inviamo un preventivo adatto."],zh:["定制报价","每个套餐都会根据您品牌的需求、规模和接待能力量身定制。告诉我们您门店的情况，我们评估后为您提供合适的报价。"],fa:["قیمت اختصاصی","هر بسته بر اساس نیاز، اندازه و ظرفیت برند شما ساخته می‌شود. درباره‌ی مجموعه‌تان به ما بگویید تا شرایط را بررسی کنیم و قیمت مناسب را اعلام کنیم."],pt:["Orçamento à medida","Cada pacote é adaptado às necessidades, à dimensão e à capacidade da sua marca. Fale-nos do seu espaço: analisamos e enviamos um orçamento à medida."],vi:["Báo giá riêng","Mỗi gói được thiết kế theo nhu cầu, quy mô và năng lực của thương hiệu bạn. Hãy cho chúng tôi biết về địa điểm của bạn, chúng tôi sẽ xem xét và gửi báo giá phù hợp."],ru:["Индивидуальная цена","Каждый пакет подбирается под задачи, масштаб и возможности вашего бренда. Расскажите о вашем заведении — мы всё изучим и пришлём подходящее предложение."],tr:["Size özel fiyat","Her paket markanızın ihtiyaçlarına, büyüklüğüne ve kapasitesine göre hazırlanır. Bize mekânınızı anlatın; değerlendirip size uygun bir fiyat teklifi gönderelim."]};
 const ORDER=["en","fr","ar","es","it","zh","fa","pt","vi","ru","tr"];
 const PR=["$90","$390","$1,190","$1,490"],PRF=["90 $","390 $","1 190 $","1 490 $"];
 const AP=["$60",["$120","120 $"],"$60","$95","+30%","$150",null],APF=["60 $",0,"60 $","95 $","+30 %","150 $",null];
@@ -212,12 +217,13 @@ const L=(l)=>{
  document.documentElement.lang=t.lang||l;document.documentElement.dir=t.dir||'ltr';
  document.querySelectorAll('[data-k]').forEach(e=>e.textContent=t[e.dataset.k]);
  document.title='ADAM Studio · '+t.title;
- document.getElementById('pk').innerHTML=t.P.map((p,i)=>`<div class="pk${i==2?' hot':''}"><div class="tag">${i==2?esc(t.popular):''}</div><h3>${esc(p[0])}</h3><div class="pr">${rtl?`<small>${esc(t.from)} </small>`:''}${b(fr?PRF[i]:PR[i])}<small>${i==3?esc(t.month):''}</small></div><p class="for">${rtl?'':esc(t.from)+' · '}${esc(p[1])}</p><ul>${p[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+ document.getElementById('pk').innerHTML=t.P.map((p,i)=>`<div class="pk${i==2?' hot':''}"><div class="tag">${i==2?esc(t.popular):''}</div><h3>${esc(p[0])}</h3><div class="pr">${i==3?`<span class="cq">${esc(K[l][0])}</span>`:`<small>${esc(t.from)} </small>${b(fr?PRF[i]:PR[i])}`}</div><p class="for">${esc(p[1])}</p><ul>${p[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
  document.getElementById('ad').innerHTML=t.A.map((a,i)=>{let v=AP[i];v=v===null?esc(t.quote):Array.isArray(v)?esc(t.fromP).replace('{p}',b(fr?v[1]:v[0])):b(fr?APF[i]:v);return `<tr><td>${esc(a)}</td><td>${v}</td></tr>`}).join('');
  document.getElementById('tm').innerHTML=t.terms.map(x=>`<li>${esc(x)}</li>`).join('');
  document.getElementById('st').innerHTML=t.S.map(s=>`<div><b>${esc(s[0])}</b>${esc(s[1])}</div>`).join('');
  const c=C[l],x=(h,lab,val,ext)=>`<a href="${h}"${ext?' target="_blank" rel="noopener"':''}><small>${esc(lab)}</small><span>${b(esc(val))}</span></a>`;
  document.getElementById('cg').innerHTML=x('https://www.instagram.com/adamcreativestudiou/',c[3],'@adamcreativestudiou',1)+(EMAIL?x('mailto:'+EMAIL,c[2],EMAIL):'');
+ document.getElementById('tl').textContent=K[l][1];
  sel.value=l;
  try{localStorage.setItem('adam-lang',l)}catch(e){}
 };
