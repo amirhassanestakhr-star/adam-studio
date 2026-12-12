@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ADAM Studio rates</title>
+<meta name="claude:search" content="A bilingual English and French rate card for a cinematic film and video production studio serving restaurants, cafés, hotels, spas and bars. Visitors compare four packages priced in US dollars, see add-ons, payment terms and how to book. Dark cinematic look with serif headings, like a studio price list or services page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b0a09;--ink:#efeae2;--mu:#a39d94;--line:rgba(239,234,226,.14);--red:#e03a3e;--card:#141210}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f3ee;--ink:#141210;--mu:#5f5953;--line:rgba(20,18,16,.14);--card:#fff;--red:#c4262b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0}
+a{color:inherit}
+.w{max-width:1140px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.mark{font-weight:600;letter-spacing:.32em;font-size:14px}.mark i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:8px;vertical-align:2px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:10px 16px;font-size:14px;min-height:24px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible{outline:2px solid var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding:40px 0 64px}
+.hero h1{font-size:clamp(40px,6vw,72px)}
+.hero p{color:var(--mu);font-size:18px;max-width:34em}
+.frame{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:radial-gradient(90% 70% at 60% 35%,#3a2a20,#120e0b 70%)}
+.frame svg{position:absolute;inset:0;width:100%;height:100%}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border:1px solid var(--ink);text-decoration:none;font-weight:500;letter-spacing:.04em;margin-top:22px}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.offer{border:1px solid var(--red);padding:22px 24px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;margin-bottom:56px}
+.offer h3{font-size:30px}.offer p{margin:0;color:var(--mu)}
+section{padding:8px 0 56px}
+section>h2{font-size:clamp(32px,4vw,46px);margin-bottom:8px}
+.lead{color:var(--mu);margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.pk{background:var(--card);border:1px solid var(--line);padding:26px 22px;display:flex;flex-direction:column}
+.pk.hot{border-color:var(--red)}
+.tag{font-size:13px;color:var(--red);font-weight:600;min-height:20px}
+.pk h3{font-size:30px;margin-top:6px}
+.pr{font-family:"Cormorant Garamond",serif;font-size:52px;font-weight:600;line-height:1;margin:16px 0 4px}
+.pr small{font-family:Inter;font-size:14px;color:var(--mu);font-weight:400}
+.pk .for{color:var(--mu);font-size:14px;margin:0 0 14px}
+.pk ul{padding:0;margin:0;list-style:none;border-top:1px solid var(--line)}
+.pk li{padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+table{width:100%;border-collapse:collapse}td{padding:14px 0;border-bottom:1px solid var(--line);vertical-align:top}td:last-child{text-align:right;white-space:nowrap;font-weight:500;padding-left:16px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.terms li{margin-bottom:10px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;counter-reset:s}
+.steps div{border-top:2px solid var(--ink);padding-top:14px}
+.steps b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:500}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--mu);font-size:14px}
+.fr{display:none}body.fr-on .fr{display:revert}body.fr-on .en{display:none}
+@media(max-width:760px){.hero,.two{grid-template-columns:minmax(0,1fr)}.frame{aspect-ratio:16/10}}
+</style></head><body>
+<div class="w">
+<header><div class="mark"><i></i>ADAM STUDIO</div>
+<div class="lang" role="group" aria-label="Language"><button id="b-en" aria-pressed="true">EN</button><button id="b-fr" aria-pressed="false">FR</button></div></header>
+
+<div class="hero"><div>
+<h1 class="en">Rates &amp; packages</h1><h1 class="fr">Tarifs et forfaits</h1>
+<p class="en">Cinematic films for restaurants, cafés, hotels, spas, bars and destinations. Based in Montréal, working worldwide. Clear prices, written contracts, official invoices.</p>
+<p class="fr">Des films cinématographiques pour restaurants, cafés, hôtels, spas, bars et destinations. Basés à Montréal, actifs partout dans le monde. Prix clairs, contrats écrits, factures officielles.</p>
+<a class="btn solid" href="https://www.instagram.com/adamcreativestudiou/"><span class="en">Book on Instagram</span><span class="fr">Réserver sur Instagram</span></a>
+</div>
+<div class="frame" aria-hidden="true"><svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice">
+<defs><radialGradient id="g" cx="62%" cy="30%" r="55%"><stop offset="0" stop-color="#ffcf8a" stop-opacity=".55"/><stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/></radialGradient></defs>
+<rect width="400" height="500" fill="url(#g)"/>
+<g fill="#ffd9a0" opacity=".9"><circle cx="90" cy="70" r="3"/><circle cx="170" cy="55" r="3"/><circle cx="250" cy="72" r="3"/><circle cx="330" cy="58" r="3"/></g>
+<path d="M90 70v60M170 55v58M250 72v52M330 58v60" stroke="#ffd9a0" stroke-opacity=".25"/>
+<rect x="40" y="330" width="320" height="10" fill="#2a1d15"/><path d="M60 340v120M340 340v120" stroke="#2a1d15" stroke-width="8"/>
+<path d="M150 330c0-40 20-58 20-80h30c0 22 20 40 20 80z" fill="#1c1410" stroke="#e8c79a" stroke-opacity=".35"/>
+<ellipse cx="185" cy="250" rx="15" ry="4" fill="#e8c79a" opacity=".5"/>
+<path d="M250 330v-46h40v46" fill="#1c1410" stroke="#e8c79a" stroke-opacity=".35"/><path d="M250 296h40" stroke="#c43a2a" stroke-width="6" opacity=".8"/>
+<rect x="0" y="0" width="400" height="40" fill="#000"/><rect x="0" y="460" width="400" height="40" fill="#000"/>
+<circle cx="24" cy="20" r="5" fill="#e03a3e"/><text x="36" y="25" fill="#efeae2" font-family="Inter" font-size="13" letter-spacing="2">REC</text>
+<text x="376" y="485" fill="#efeae2" font-family="Inter" font-size="12" text-anchor="end" opacity=".7">4K · 24 FPS</text>
+<path d="M20 60h20M20 60v20M380 60h-20M380 60v20M20 440h20M20 440v-20M380 440h-20M380 440v-20" stroke="#efeae2" stroke-opacity=".6" stroke-width="2" fill="none"/>
+</svg></div></div>
+
+<div class="offer"><h3 class="en">Founding partners: 25% off</h3><h3 class="fr">Partenaires fondateurs : 25 % de rabais</h3>
+<p class="en">Our first 10 partners get 25% off their first project, in exchange for an honest review and permission to show the work.</p>
+<p class="fr">Nos 10 premiers partenaires obtiennent 25 % de rabais sur leur premier projet, en échange d’un avis honnête et de la permission de présenter le travail.</p></div>
+
+<section><h2 class="en">Packages</h2><h2 class="fr">Forfaits</h2>
+<p class="lead en">All prices in US dollars, starting prices for one location in Greater Montréal. In every package we come to your place with our own crew and gear, film, edit, and hand you the final files to use anywhere.</p>
+<p class="lead fr">Tous les prix sont en dollars américains, à partir de, pour un lieu dans le Grand Montréal. Dans chaque forfait, nous venons chez vous avec notre équipe et notre équipement, nous filmons, montons et vous remettons les fichiers finaux à utiliser partout.</p>
+<div class="grid" id="pk"></div></section>
+
+<section class="two">
+<div><h2 class="en">Add-ons</h2><h2 class="fr">Options</h2><table id="ad"></table></div>
+<div><h2 class="en">Payment &amp; terms</h2><h2 class="fr">Paiement et conditions</h2>
+<ul class="terms en"><li>50% deposit to book your date, 50% on delivery.</li><li>Clients in Canada are invoiced in CAD at the day’s Bank of Canada rate. GST/QST added where applicable.</li><li>Pay by Interac e-Transfer (CAD), bank wire or credit card.</li><li>You get full rights to use the final films on your own channels and ads.</li><li>Travel outside Greater Montréal is billed at cost.</li><li>Free rescheduling up to 48 hours before the shoot.</li></ul>
+<ul class="terms fr"><li>Acompte de 50 % pour réserver votre date, 50 % à la livraison.</li><li>Les clients au Canada sont facturés en dollars canadiens au taux du jour de la Banque du Canada. TPS/TVQ en sus, s’il y a lieu.</li><li>Paiement par virement Interac (CAD), virement bancaire ou carte de crédit.</li><li>Vous obtenez les pleins droits d’utilisation des films finaux sur vos propres plateformes et publicités.</li><li>Les déplacements hors du Grand Montréal sont facturés au coût réel.</li><li>Report gratuit jusqu’à 48 heures avant le tournage.</li></ul>
+</div></section>
+
+<section><h2 class="en">How to book</h2><h2 class="fr">Comment réserver</h2>
+<div class="steps" id="st"></div>
+<a class="btn" href="https://www.instagram.com/adamcreativestudiou/"><span class="en">Send us a DM: “FILM”</span><span class="fr">Écrivez-nous : « FILM »</span></a></section>
+</div>
+<footer><div class="w"><span class="en">ADAM Studio · Film &amp; Production · Montréal — Worldwide · Prices valid for 2027 and may change.</span><span class="fr">ADAM Studio · Film et production · Montréal — partout dans le monde · Prix valables pour 2027, sujets à changement.</span></div></footer>
+<script>
+{
+const P=[
+{en:["Story Feature","Get seen on our channel","$90","",["About 1 hour on location, or your own footage","3 stories on @adamcreativestudiou","Name, address and link to your page","Saved in our Featured highlight","Labelled as a paid partnership","Delivery in 3 business days"]],
+ fr:["Story vedette","Soyez vu sur notre chaîne","90 $","",["Environ 1 heure sur place, ou vos propres images","3 stories sur @adamcreativestudiou","Nom, adresse et lien vers votre page","Ajoutées à notre highlight Vedettes","Identifiées comme partenariat payé","Livraison en 3 jours ouvrables"]]},
+{en:["Spotlight Film","One strong vertical film","$390","",["One 30–45 s vertical film","Up to 2 hours on location","Script, shot list, edit, colour","Licensed music, captions EN or FR","5 edited photos · 1 revision","Delivery in 7 business days"]],
+ fr:["Film Spotlight","Un film vertical percutant","390 $","",["Un film vertical de 30 à 45 s","Jusqu’à 2 heures sur place","Scénario, plan de tournage, montage, couleur","Musique sous licence, sous-titres FR ou EN","5 photos retouchées · 1 révision","Livraison en 7 jours ouvrables"]]},
+{hot:1,en:["Signature Brand Film","The story of your place","$1,190","",["60–90 s hero film (16:9)","3 vertical cuts for social","Half-day shoot (4 hours)","Concept and script","15 edited photos · 2 revisions","Captions in English and French","Delivery in 10 business days"]],
+ fr:["Film de marque Signature","L’histoire de votre lieu","1 190 $","",["Film principal de 60 à 90 s (16:9)","3 versions verticales pour les réseaux","Tournage d’une demi-journée (4 h)","Concept et scénario","15 photos retouchées · 2 révisions","Sous-titres en français et en anglais","Livraison en 10 jours ouvrables"]]},
+{en:["Monthly Partner","Fresh content every month","$1,490"," / month",["1 shoot day per month","4 vertical films, ready to post","8 story frames","1 feature on our channel","Monthly content plan","3-month minimum · yearly: 2 months free"]],
+ fr:["Partenaire mensuel","Du contenu frais chaque mois","1 490 $"," / mois",["1 journée de tournage par mois","4 films verticaux prêts à publier","8 stories","1 mise en vedette sur notre chaîne","Plan de contenu mensuel","Minimum 3 mois · annuel : 2 mois offerts"]]}];
+const A=[["Extra language version","Version dans une autre langue","$60","60 $"],["Professional voice-over","Voix hors champ professionnelle","from $120","dès 120 $"],["Extra revision","Révision supplémentaire","$60","60 $"],["Extra shoot hour","Heure de tournage supplémentaire","$95","95 $"],["Rush delivery (72 h)","Livraison express (72 h)","+30%","+30 %"],["Raw footage","Images brutes","$150","150 $"],["Drone footage (licensed pilot)","Images par drone (pilote certifié)","on quote","sur devis"]];
+const S=[["Send a DM","Write “FILM” on Instagram.","Écrivez-nous","« FILM » sur Instagram."],["Free call","20 minutes on your goals and budget.","Appel gratuit","20 minutes sur vos objectifs et votre budget."],["Proposal","Concept, dates and a fixed price.","Proposition","Concept, dates et prix fixe."],["Book","Sign, pay the deposit, we shoot.","Réservation","Signature, acompte, tournage."]];
+const L=(l)=>{
+ document.getElementById('pk').innerHTML=P.map(p=>{const[t,f,pr,per,li]=p[l];return `<div class="pk${p.hot?' hot':''}"><div class="tag">${p.hot?(l=='en'?'Most popular':'Le plus populaire'):''}</div><h3>${t}</h3><div class="pr">${pr}<small>${per}</small></div><p class="for">${l=='en'?'from':'à partir de'} · ${f}</p><ul>${li.map(x=>`<li>${x}</li>`).join('')}</ul></div>`}).join('');
+ document.getElementById('ad').innerHTML=A.map(a=>`<tr><td>${l=='en'?a[0]:a[1]}</td><td>${l=='en'?a[2]:a[3]}</td></tr>`).join('');
+ document.getElementById('st').innerHTML=S.map(s=>`<div><b>${l=='en'?s[0]:s[2]}</b>${l=='en'?s[1]:s[3]}</div>`).join('');
+ document.body.classList.toggle('fr-on',l=='fr');document.documentElement.lang=l;
+ document.getElementById('b-en').setAttribute('aria-pressed',l=='en');document.getElementById('b-fr').setAttribute('aria-pressed',l=='fr');
+ try{localStorage.setItem('adam-lang',l)}catch(e){}
+};
+document.getElementById('b-en').onclick=()=>L('en');document.getElementById('b-fr').onclick=()=>L('fr');
+let s='en';try{s=localStorage.getItem('adam-lang')||((navigator.language||'').startsWith('fr')?'fr':'en')}catch(e){}
+L(s);
+}
+</script></body></html>

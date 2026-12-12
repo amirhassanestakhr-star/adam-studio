@@ -1,2 +1,3 @@
-# adam-studio
-ADAM Studio rate card website
+# ADAM Studio
+
+Rate card: https://amirhassanestakhr-star.github.io/adam-studio/
