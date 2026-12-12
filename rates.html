@@ -197,11 +197,11 @@ const b=s=>`<bdi dir="ltr">${s}</bdi>`;
 const sel=document.getElementById('lang');
 sel.innerHTML=ORDER.map(k=>`<option value="${k}" lang="${T[k].lang||k}">${T[k].name}</option>`).join('');
 const L=(l)=>{
- if(!T[l])l='en';const t=T[l],fr=l=='fr';
+ if(!T[l])l='en';const t=JSON.parse(JSON.stringify(T[l]),(k,v)=>typeof v=='string'&&T[l].dir?v.replace(/ · /g,'، '):v),fr=l=='fr',rtl=!!t.dir;
  document.documentElement.lang=t.lang||l;document.documentElement.dir=t.dir||'ltr';
  document.querySelectorAll('[data-k]').forEach(e=>e.textContent=t[e.dataset.k]);
  document.title='ADAM Studio · '+t.title;
- document.getElementById('pk').innerHTML=t.P.map((p,i)=>`<div class="pk${i==2?' hot':''}"><div class="tag">${i==2?esc(t.popular):''}</div><h3>${esc(p[0])}</h3><div class="pr">${b(fr?PRF[i]:PR[i])}<small>${i==3?esc(t.month):''}</small></div><p class="for">${esc(t.from)} · ${esc(p[1])}</p><ul>${p[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+ document.getElementById('pk').innerHTML=t.P.map((p,i)=>`<div class="pk${i==2?' hot':''}"><div class="tag">${i==2?esc(t.popular):''}</div><h3>${esc(p[0])}</h3><div class="pr">${rtl?`<small>${esc(t.from)} </small>`:''}${b(fr?PRF[i]:PR[i])}<small>${i==3?esc(t.month):''}</small></div><p class="for">${rtl?'':esc(t.from)+' · '}${esc(p[1])}</p><ul>${p[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
  document.getElementById('ad').innerHTML=t.A.map((a,i)=>{let v=AP[i];v=v===null?esc(t.quote):Array.isArray(v)?esc(t.fromP).replace('{p}',b(fr?v[1]:v[0])):b(fr?APF[i]:v);return `<tr><td>${esc(a)}</td><td>${v}</td></tr>`}).join('');
  document.getElementById('tm').innerHTML=t.terms.map(x=>`<li>${esc(x)}</li>`).join('');
  document.getElementById('st').innerHTML=t.S.map(s=>`<div><b>${esc(s[0])}</b>${esc(s[1])}</div>`).join('');
