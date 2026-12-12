@@ -104,7 +104,7 @@ html[lang=zh-Hans] .pr{font-family:"Cormorant Garamond",serif}
 <a class="btn" href="https://www.instagram.com/adamcreativestudiou/" data-k="dm"></a></section>
 </div>
 <section class="contact w" id="contact"><h2 data-k="contactH"></h2><div class="cg" id="cg"></div></section>
-<footer><div class="w" data-k="footer"></div></footer>
+<footer><div class="w"><div data-k="footer"></div></div></footer>
 <script>
 {
 const T={
@@ -200,7 +200,6 @@ S:[["DM gönderin","Instagram’da “FILM” yazın."],["Ücretsiz görüşme",
 const C={en:["Contact","Phone","Email","Instagram","Website","Studio"],fr:["Contact","Téléphone","Courriel","Instagram","Site web","Studio"],ar:["تواصل معنا","الهاتف","البريد الإلكتروني","إنستغرام","الموقع الإلكتروني","الاستوديو"],es:["Contacto","Teléfono","Correo","Instagram","Sitio web","Estudio"],it:["Contatti","Telefono","Email","Instagram","Sito web","Studio"],zh:["联系我们","电话","邮箱","Instagram","网站","工作室"],fa:["تماس با ما","تلفن","ایمیل","اینستاگرام","وب‌سایت","استودیو"],pt:["Contacto","Telefone","E-mail","Instagram","Site","Estúdio"],vi:["Liên hệ","Điện thoại","Email","Instagram","Trang web","Studio"],ru:["Контакты","Телефон","Эл. почта","Instagram","Сайт","Студия"],tr:["İletişim","Telefon","E-posta","Instagram","Web sitesi","Stüdyo"]};
 for(const k in C)T[k].contactH=C[k][0];
 const EMAIL=null; // set once the studio address is confirmed
-const ADDR="4 boul. Cartier O., Laval QC H7N 0J3";
 const ORDER=["en","fr","ar","es","it","zh","fa","pt","vi","ru","tr"];
 const PR=["$90","$390","$1,190","$1,490"],PRF=["90 $","390 $","1 190 $","1 490 $"];
 const AP=["$60",["$120","120 $"],"$60","$95","+30%","$150",null],APF=["60 $",0,"60 $","95 $","+30 %","150 $",null];
@@ -218,7 +217,7 @@ const L=(l)=>{
  document.getElementById('tm').innerHTML=t.terms.map(x=>`<li>${esc(x)}</li>`).join('');
  document.getElementById('st').innerHTML=t.S.map(s=>`<div><b>${esc(s[0])}</b>${esc(s[1])}</div>`).join('');
  const c=C[l],x=(h,lab,val,ext)=>`<a href="${h}"${ext?' target="_blank" rel="noopener"':''}><small>${esc(lab)}</small><span>${b(esc(val))}</span></a>`;
- document.getElementById('cg').innerHTML=x('tel:+14382766337',c[1],'+1 438-276-6337')+(EMAIL?x('mailto:'+EMAIL,c[2],EMAIL):'')+x('https://www.instagram.com/adamcreativestudiou/',c[3],'@adamcreativestudiou',1)+x('https://amirhassanestakhr-star.github.io/adam-studio/',c[4],'amirhassanestakhr-star.github.io/adam-studio')+x('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(ADDR),c[5],ADDR,1);
+ document.getElementById('cg').innerHTML=x('https://www.instagram.com/adamcreativestudiou/',c[3],'@adamcreativestudiou',1)+(EMAIL?x('mailto:'+EMAIL,c[2],EMAIL):'');
  sel.value=l;
  try{localStorage.setItem('adam-lang',l)}catch(e){}
 };
