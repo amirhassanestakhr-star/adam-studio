@@ -1,3 +1,3 @@
-# ADAM Studio
+# Moved
 
-Rates & packages website.
+ADAM Studio website: https://adamstudiofilms.github.io/
